@@ -1,0 +1,8 @@
+{
+  "name": "MangaVerse HTML fixtures",
+  "registryId": "fixture-registry",
+  "publisherId": "fixture-publisher",
+  "keyId": "fixture-key-1",
+  "baseUrl": "https://owner.github.io/mangaverse-recipes-template/",
+  "revision": 1
+}

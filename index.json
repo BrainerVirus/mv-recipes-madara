@@ -1,0 +1,56 @@
+{
+  "name": "MangaVerse HTML fixtures",
+  "registryUrl": "https://owner.github.io/mangaverse-recipes-template/index.json",
+  "publisherKeys": [
+    {
+      "algorithm": "Ed25519",
+      "publisherId": "fixture-publisher",
+      "keyId": "fixture-key-1",
+      "publicKey": "NB8Rp-T-fDuMDIeSPXvi3-9kRear6HPhNKZIPwjlcOY",
+      "status": "active"
+    }
+  ],
+  "fingerprint": "DPHZ_NmIM9c9RKZ3KqTQAJiBJ5RfLrBB1uKsSaQk8gQ",
+  "displayFingerprint": "DPHZ _NmI M9c9 RKZ3 KqTQ AA",
+  "entries": [
+    {
+      "name": "Synthetic HTML fixture",
+      "manifestUrl": "https://owner.github.io/mangaverse-recipes-template/recipes/html-fixture.recipe.json",
+      "descriptor": {
+        "formatVersion": 2,
+        "descriptorType": "recipe",
+        "registryId": "fixture-registry",
+        "publisherId": "fixture-publisher",
+        "providerId": "fixture-html",
+        "version": "1.0.0",
+        "revision": 1,
+        "keyId": "fixture-key-1",
+        "digest": "afb15e11ae2af310fb525253107f92126f2947351df20bd4732680e15f960b82",
+        "artifactLocator": "https://owner.github.io/mangaverse-recipes-template/recipes/html-fixture.recipe.json",
+        "declaredDomains": [
+          "fixture.example.com"
+        ],
+        "permissions": [
+          "network.http",
+          "storage.local"
+        ],
+        "operations": [
+          "search",
+          "detail",
+          "chapters",
+          "pages"
+        ],
+        "languages": [
+          "en"
+        ],
+        "contentFlags": {
+          "nsfw": false,
+          "suggestive": false,
+          "violence": false
+        },
+        "signature": "Oipz-SavgZjti8z0ww4JEnTLVWT68AZ3f7namyb2DfJyeLR6UJCeqjgIcilqXTUJvq3UwYeD6gVsQzRVyxJVAA"
+      },
+      "installUrl": "https://owner.github.io/mangaverse-recipes-template/signed/fixture-html.json"
+    }
+  ]
+}
