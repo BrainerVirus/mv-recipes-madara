@@ -14,6 +14,11 @@ or logged). The deployed `index.json` is authoritative. The provider carries
 review/consent flow labels it as adult content; the Pages page also shows the
 flags from the descriptor.
 
+**Platform support:** **Web (official gateway) + Desktop.** Desktop fetches
+directly from the user's own IP (no account required). On the invite-only web
+app, `apollcomics` is eligible for the shared Cloudflare Worker gateway
+(verified 200 for search and image hosts in the 2026-12-20 live egress spike).
+
 ## Publish
 
 1. Fork or copy the template, rename it and use `main`. In `family.json` set
