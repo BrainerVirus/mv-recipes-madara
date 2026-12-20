@@ -1,0 +1,290 @@
+{
+  "schemaVersion": 2,
+  "id": "apollcomics",
+  "name": "ApollComics",
+  "version": "1.0.0",
+  "source": "https://apollcomics.es",
+  "domains": [
+    "apollcomics.es",
+    "*.apollcomics.es",
+    "*.apollcomics.com",
+    "*.apollshort.xyz",
+    "*.vermanhwa.com"
+  ],
+  "languages": [
+    "es"
+  ],
+  "contentFlags": {
+    "nsfw": true,
+    "suggestive": true,
+    "violence": true
+  },
+  "capabilities": [
+    "search",
+    "browseLatest",
+    "browsePopular",
+    "detail",
+    "chapters",
+    "pages"
+  ],
+  "sections": {
+    "latest": {
+      "operation": "browseLatest"
+    },
+    "popular": {
+      "operation": "browsePopular"
+    }
+  },
+  "operations": {
+    "search": {
+      "response": "html",
+      "request": {
+        "method": "GET",
+        "url": "https://apollcomics.es/page/{page}/?s={query}&post_type=wp-manga",
+        "params": {
+          "query": {
+            "type": "string",
+            "required": false,
+            "default": "",
+            "maxLength": 200
+          },
+          "page": {
+            "type": "integer",
+            "min": 1,
+            "max": 10000,
+            "default": 1
+          }
+        }
+      },
+      "language": {
+        "mode": "none"
+      },
+      "items": ".c-tabs-item__content",
+      "map": {
+        "mangaId": {
+          "selector": "h3 > a",
+          "attr": "href",
+          "transform": {
+            "name": "path-segment",
+            "index": 1
+          }
+        },
+        "title": {
+          "selector": "h3 > a",
+          "transform": "strip-html"
+        },
+        "coverUrl": {
+          "selector": "img",
+          "attr": "data-src",
+          "transform": "absolute-url"
+        }
+      },
+      "pagination": {
+        "mode": "page",
+        "pageParam": "page"
+      }
+    },
+    "browseLatest": {
+      "response": "html",
+      "request": {
+        "method": "GET",
+        "url": "https://apollcomics.es/page/{page}/?s=&post_type=wp-manga&m_orderby=latest",
+        "params": {
+          "page": {
+            "type": "integer",
+            "min": 1,
+            "max": 10000,
+            "default": 1
+          }
+        }
+      },
+      "language": {
+        "mode": "none"
+      },
+      "items": ".c-tabs-item__content",
+      "map": {
+        "mangaId": {
+          "selector": "h3 > a",
+          "attr": "href",
+          "transform": {
+            "name": "path-segment",
+            "index": 1
+          }
+        },
+        "title": {
+          "selector": "h3 > a",
+          "transform": "strip-html"
+        },
+        "coverUrl": {
+          "selector": "img",
+          "attr": "data-src",
+          "transform": "absolute-url"
+        }
+      },
+      "pagination": {
+        "mode": "page",
+        "pageParam": "page"
+      }
+    },
+    "browsePopular": {
+      "response": "html",
+      "request": {
+        "method": "GET",
+        "url": "https://apollcomics.es/page/{page}/?s=&post_type=wp-manga&m_orderby=views",
+        "params": {
+          "page": {
+            "type": "integer",
+            "min": 1,
+            "max": 10000,
+            "default": 1
+          }
+        }
+      },
+      "language": {
+        "mode": "none"
+      },
+      "items": ".c-tabs-item__content",
+      "map": {
+        "mangaId": {
+          "selector": "h3 > a",
+          "attr": "href",
+          "transform": {
+            "name": "path-segment",
+            "index": 1
+          }
+        },
+        "title": {
+          "selector": "h3 > a",
+          "transform": "strip-html"
+        },
+        "coverUrl": {
+          "selector": "img",
+          "attr": "data-src",
+          "transform": "absolute-url"
+        }
+      },
+      "pagination": {
+        "mode": "page",
+        "pageParam": "page"
+      }
+    },
+    "detail": {
+      "response": "html",
+      "request": {
+        "method": "GET",
+        "url": "https://apollcomics.es/manga/{mangaId}/",
+        "params": {
+          "mangaId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          }
+        }
+      },
+      "language": {
+        "mode": "none"
+      },
+      "items": "body",
+      "map": {
+        "mangaId": {
+          "selector": ".summary_image > a",
+          "attr": "href",
+          "transform": {
+            "name": "path-segment",
+            "index": 1
+          }
+        },
+        "title": {
+          "selector": ".post-title > h1",
+          "transform": "strip-html"
+        },
+        "description": {
+          "selector": ".description-summary",
+          "transform": "strip-html"
+        },
+        "coverUrl": {
+          "selector": ".summary_image > a > img",
+          "attr": "data-src",
+          "transform": "absolute-url"
+        },
+        "tags": {
+          "selector": ".genres-content > a",
+          "transform": "trim"
+        }
+      }
+    },
+    "chapters": {
+      "response": "html",
+      "request": {
+        "method": "GET",
+        "url": "https://apollcomics.es/manga/{mangaId}/",
+        "params": {
+          "mangaId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          }
+        }
+      },
+      "language": {
+        "mode": "none"
+      },
+      "items": ".version-chap > li.wp-manga-chapter",
+      "map": {
+        "chapterId": {
+          "selector": "a",
+          "attr": "href",
+          "transform": {
+            "name": "path-segment",
+            "index": 2
+          }
+        },
+        "title": {
+          "selector": "a",
+          "transform": "trim"
+        },
+        "index": {
+          "selector": "a",
+          "transform": {
+            "name": "split",
+            "separator": " ",
+            "index": 1
+          }
+        },
+        "publishedAt": {
+          "selector": ".chapter-release-date",
+          "transform": "date-iso"
+        }
+      }
+    },
+    "pages": {
+      "response": "html",
+      "request": {
+        "method": "GET",
+        "url": "https://apollcomics.es/manga/{mangaId}/{chapterId}/",
+        "params": {
+          "mangaId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "chapterId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        }
+      },
+      "language": {
+        "mode": "none"
+      },
+      "items": ".reading-content img.wp-manga-chapter-img",
+      "map": {
+        "imageUrl": {
+          "attr": "data-src",
+          "transform": "absolute-url"
+        }
+      }
+    }
+  }
+}

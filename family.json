@@ -1,8 +1,8 @@
 {
-  "name": "MangaVerse HTML fixtures",
-  "registryId": "fixture-registry",
-  "publisherId": "fixture-publisher",
-  "keyId": "fixture-key-1",
-  "baseUrl": "https://owner.github.io/mangaverse-recipes-template/",
+  "name": "MangaVerse Madara-family recipes",
+  "registryId": "madara-family",
+  "publisherId": "madara-family-publisher",
+  "keyId": "madara-family-key-1",
+  "baseUrl": "https://brainervirus.github.io/mv-recipes-madara/",
   "revision": 1
 }

@@ -1,34 +1,38 @@
 {
-  "name": "MangaVerse HTML fixtures",
-  "registryUrl": "https://owner.github.io/mangaverse-recipes-template/index.json",
+  "name": "MangaVerse Madara-family recipes",
+  "registryUrl": "https://brainervirus.github.io/mv-recipes-madara/index.json",
   "publisherKeys": [
     {
       "algorithm": "Ed25519",
-      "publisherId": "fixture-publisher",
-      "keyId": "fixture-key-1",
-      "publicKey": "NB8Rp-T-fDuMDIeSPXvi3-9kRear6HPhNKZIPwjlcOY",
+      "publisherId": "madara-family-publisher",
+      "keyId": "madara-family-key-1",
+      "publicKey": "dJ9eNGjRVhxcnPH00yLLuq-kWX7mOUgr0SWJdhyKG0U",
       "status": "active"
     }
   ],
-  "fingerprint": "DPHZ_NmIM9c9RKZ3KqTQAJiBJ5RfLrBB1uKsSaQk8gQ",
-  "displayFingerprint": "DPHZ _NmI M9c9 RKZ3 KqTQ AA",
+  "fingerprint": "IcFY_PwYpYIDOlg8Zs5GhWHvsPnxLL6IpPKzYOT6C1I",
+  "displayFingerprint": "IcFY _PwY pYID Olg8 Zs5G hQ",
   "entries": [
     {
-      "name": "Synthetic HTML fixture",
-      "manifestUrl": "https://owner.github.io/mangaverse-recipes-template/recipes/html-fixture.recipe.json",
+      "name": "ApollComics",
+      "manifestUrl": "https://brainervirus.github.io/mv-recipes-madara/recipes/apollcomics.recipe.json",
       "descriptor": {
         "formatVersion": 2,
         "descriptorType": "recipe",
-        "registryId": "fixture-registry",
-        "publisherId": "fixture-publisher",
-        "providerId": "fixture-html",
+        "registryId": "madara-family",
+        "publisherId": "madara-family-publisher",
+        "providerId": "apollcomics",
         "version": "1.0.0",
         "revision": 1,
-        "keyId": "fixture-key-1",
-        "digest": "afb15e11ae2af310fb525253107f92126f2947351df20bd4732680e15f960b82",
-        "artifactLocator": "https://owner.github.io/mangaverse-recipes-template/recipes/html-fixture.recipe.json",
+        "keyId": "madara-family-key-1",
+        "digest": "ec57fbedbc41bb89dde4502ab09e70e6bea4ed42bde81801f3aa33f184ff3b8d",
+        "artifactLocator": "https://brainervirus.github.io/mv-recipes-madara/recipes/apollcomics.recipe.json",
         "declaredDomains": [
-          "fixture.example.com"
+          "apollcomics.es",
+          "*.apollcomics.es",
+          "*.apollcomics.com",
+          "*.apollshort.xyz",
+          "*.vermanhwa.com"
         ],
         "permissions": [
           "network.http",
@@ -36,21 +40,23 @@
         ],
         "operations": [
           "search",
+          "browseLatest",
+          "browsePopular",
           "detail",
           "chapters",
           "pages"
         ],
         "languages": [
-          "en"
+          "es"
         ],
         "contentFlags": {
-          "nsfw": false,
-          "suggestive": false,
-          "violence": false
+          "nsfw": true,
+          "suggestive": true,
+          "violence": true
         },
-        "signature": "Oipz-SavgZjti8z0ww4JEnTLVWT68AZ3f7namyb2DfJyeLR6UJCeqjgIcilqXTUJvq3UwYeD6gVsQzRVyxJVAA"
+        "signature": "HU_rAERMgu1efdNYtODm7ZlT2FQRZ60ysbURPtvTMAQgZ69FVSMeN9ukV10kStDNb9df1Nwkhe3-Db0nyuCjAg"
       },
-      "installUrl": "https://owner.github.io/mangaverse-recipes-template/signed/fixture-html.json"
+      "installUrl": "https://brainervirus.github.io/mv-recipes-madara/signed/apollcomics.json"
     }
   ]
 }
